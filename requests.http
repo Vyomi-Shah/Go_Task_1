@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:8080
+
+### Register a user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "password123"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "password123"
+}
+
+### Create a task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+{
+  "title": "Learn Go interfaces",
+  "description": "Practice repositories and services"
+}
+
+### Get all tasks
+GET {{baseUrl}}/tasks
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+### Get one task
+GET {{baseUrl}}/tasks/PASTE_TASK_ID_HERE
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+### Update a task
+PATCH {{baseUrl}}/tasks/PASTE_TASK_ID_HERE
+Content-Type: application/json
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+{
+  "completed": true
+}
+
+### Delete a task
+DELETE {{baseUrl}}/tasks/PASTE_TASK_ID_HERE
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+### Refresh access and refresh tokens
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "PASTE_REFRESH_TOKEN_HERE"
+}
+
+### Admin route
+GET {{baseUrl}}/admin
+Authorization: Bearer PASTE_ADMIN_ACCESS_TOKEN_HERE
+
+
+### Health check
+GET {{baseUrl}}/health
+
+### Usage metrics
+GET {{baseUrl}}/metrics

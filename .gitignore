@@ -1,0 +1,7 @@
+.env
+*.exe
+*.test
+*.out
+.vscode/
+cover.out
+coverage.html
